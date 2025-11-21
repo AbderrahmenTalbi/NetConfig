@@ -1,0 +1,37 @@
+{
+  "id": "static-routing",
+  "name": "Static Routing",
+  "area": "routing",
+  "deviceTypes": ["router"],
+  "description": "Manual static route configuration",
+  "formFields": [
+    {
+      "name": "routes",
+      "type": "list",
+      "label": "Static Routes",
+      "required": true,
+      "item": [
+        {
+          "name": "destination",
+          "type": "text",
+          "label": "Destination Network"
+        },
+        {
+          "name": "mask",
+          "type": "text",
+          "label": "Subnet Mask"
+        },
+        {
+          "name": "next_hop",
+          "type": "text",
+          "label": "Next Hop IP"
+        }
+      ]
+    }
+  ],
+  "template": {
+    "cisco": "{{#each routes}}ip route {{this.destination}} {{this.mask}} {{this.next_hop}}\n{{/each}}",
+    "huawei": "{{#each routes}}ip route-static {{this.destination}} {{this.mask}} {{this.next_hop}}\n{{/each}}"
+  },
+  "examples": []
+}

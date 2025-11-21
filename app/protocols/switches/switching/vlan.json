@@ -1,0 +1,32 @@
+{
+  "id": "vlan",
+  "name": "VLAN Configuration",
+  "area": "switching",
+  "deviceTypes": ["switch"],
+  "description": "Create and configure VLANs on switches",
+  "formFields": [
+    {
+      "name": "vlans",
+      "type": "list",
+      "label": "VLANs",
+      "required": true,
+      "item": [
+        {
+          "name": "vlan_id",
+          "type": "text",
+          "label": "VLAN ID"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "label": "VLAN Name"
+        }
+      ]
+    }
+  ],
+  "template": {
+    "cisco": "{{#each vlans}}vlan {{this.vlan_id}}\n name {{this.name}}\n{{/each}}",
+    "huawei": "{{#each vlans}}vlan {{this.vlan_id}}\n description {{this.name}}\n{{/each}}"
+  },
+  "examples": []
+}

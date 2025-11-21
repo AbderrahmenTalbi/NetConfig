@@ -1,0 +1,33 @@
+{
+  "id": "eigrp",
+  "name": "EIGRP",
+  "area": "routing",
+  "deviceTypes": ["router"],
+  "description": "Enhanced Interior Gateway Routing Protocol",
+  "formFields": [
+    {
+      "name": "as_number",
+      "type": "text",
+      "label": "Autonomous System",
+      "required": true
+    },
+    {
+      "name": "networks",
+      "type": "list",
+      "label": "Networks",
+      "required": true,
+      "item": [
+        {
+          "name": "network",
+          "type": "text",
+          "label": "Network CIDR"
+        }
+      ]
+    }
+  ],
+  "template": {
+    "cisco": "router eigrp {{as_number}}\n{{#each networks}} network {{this.network}}\n{{/each}}",
+    "huawei": "eigrp {{as_number}}\n{{#each networks}} network {{this.network}}\n{{/each}}"
+  },
+  "examples": []
+}

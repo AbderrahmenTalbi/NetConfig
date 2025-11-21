@@ -1,0 +1,52 @@
+{
+  "id": "interface",
+  "name": "Interface Configuration",
+  "area": "interfaces",
+  "deviceTypes": ["router"],
+  "description": "Configure router interfaces with IP addresses and settings",
+  "formFields": [
+    {
+      "name": "interface_name",
+      "type": "text",
+      "label": "Interface Name",
+      "required": true,
+      "placeholder": "GigabitEthernet0/0"
+    },
+    {
+      "name": "description",
+      "type": "text",
+      "label": "Description",
+      "required": false
+    },
+    {
+      "name": "ip_address",
+      "type": "text",
+      "label": "IP Address with Mask",
+      "required": true,
+      "placeholder": "192.168.1.1 255.255.255.0"
+    },
+    {
+      "name": "shutdown",
+      "type": "boolean",
+      "label": "Shutdown",
+      "default": false
+    },
+    {
+      "name": "speed",
+      "type": "select",
+      "label": "Speed",
+      "options": ["auto", "10", "100", "1000", "10000"]
+    },
+    {
+      "name": "duplex",
+      "type": "select",
+      "label": "Duplex",
+      "options": ["auto", "full", "half"]
+    }
+  ],
+  "template": {
+    "cisco": "interface {{interface_name}}\n description {{description}}\n ip address {{ip_address}}\n speed {{speed}}\n duplex {{duplex}}\n{{#if shutdown}} shutdown\n{{/if}} no shutdown",
+    "huawei": "interface {{interface_name}}\n description {{description}}\n ip address {{ip_address}}\n speed {{speed}}\n duplex {{duplex}}\n{{#if shutdown}} shutdown\n{{else}} undo shutdown\n{{/if}}"
+  },
+  "examples": []
+}

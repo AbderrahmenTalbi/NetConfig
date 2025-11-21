@@ -1,0 +1,67 @@
+{
+  "id": "ospf",
+  "name": "OSPF",
+  "area": "routing",
+  "deviceTypes": ["router"],
+  "description": "Open Shortest Path First routing protocol",
+  "formFields": [
+    {
+      "name": "process_id",
+      "type": "text",
+      "label": "Process ID",
+      "required": true,
+      "default": "1"
+    },
+    {
+      "name": "networks",
+      "type": "list",
+      "label": "Networks",
+      "required": true,
+      "item": [
+        {
+          "name": "network",
+          "type": "text",
+          "label": "Network (CIDR)"
+        },
+        {
+          "name": "area",
+          "type": "text",
+          "label": "Area",
+          "default": "0"
+        }
+      ]
+    },
+    {
+      "name": "passive_interfaces",
+      "type": "list",
+      "label": "Passive Interfaces",
+      "required": false,
+      "item": [
+        {
+          "name": "interface",
+          "type": "text",
+          "label": "Interface Name"
+        }
+      ]
+    }
+  ],
+  "template": {
+    "cisco": "router ospf {{process_id}}\n{{#each networks}} network {{this.network}} area {{this.area}}\n{{/each}}{{#if passive_interfaces.length}}{{#each passive_interfaces}} passive-interface {{this.interface}}\n{{/each}}{{/if}}",
+    "huawei": "ospf {{process_id}}\n{{#each networks}} area {{this.area}}\n  network {{this.network}}\n{{/each}}{{#if passive_interfaces.length}}{{#each passive_interfaces}} passive-interface {{this.interface}}\n{{/each}}{{/if}}"
+  },
+  "examples": [
+    {
+      "name": "simple-ospf",
+      "values": {
+        "process_id": "10",
+        "networks": [
+          {
+            "network": "10.0.0.0/8",
+            "area": "0"
+          }
+        ],
+        "passive_interfaces": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "stp",
+  "name": "Spanning Tree Protocol",
+  "area": "switching",
+  "deviceTypes": ["switch"],
+  "description": "Configure Spanning Tree Protocol for loop prevention",
+  "formFields": [
+    {
+      "name": "mode",
+      "type": "select",
+      "label": "STP Mode",
+      "options": ["pvst", "mstp", "rstp"],
+      "required": true
+    },
+    {
+      "name": "priority",
+      "type": "text",
+      "label": "Bridge Priority",
+      "required": false,
+      "placeholder": "4096"
+    },
+    {
+      "name": "interfaces",
+      "type": "list",
+      "label": "Interface Settings",
+      "required": false,
+      "item": [
+        {
+          "name": "interface",
+          "type": "text",
+          "label": "Interface"
+        },
+        {
+          "name": "cost",
+          "type": "text",
+          "label": "Path Cost"
+        }
+      ]
+    }
+  ],
+  "template": {
+    "cisco": "spanning-tree mode {{mode}}\n{{#if priority}}spanning-tree vlan 1 priority {{priority}}\n{{/if}}{{#each interfaces}}interface {{this.interface}}\n spanning-tree cost {{this.cost}}\n{{/each}}",
+    "huawei": "stp mode {{mode}}\n{{#if priority}}stp priority {{priority}}\n{{/if}}{{#each interfaces}}interface {{this.interface}}\n stp cost {{this.cost}}\n{{/each}}"
+  },
+  "examples": []
+}

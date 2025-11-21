@@ -1,0 +1,51 @@
+{
+  "id": "bgp",
+  "name": "BGP",
+  "area": "routing",
+  "deviceTypes": ["router"],
+  "description": "Border Gateway Protocol for inter-AS routing",
+  "formFields": [
+    {
+      "name": "as_number",
+      "type": "text",
+      "label": "Autonomous System Number",
+      "required": true
+    },
+    {
+      "name": "neighbors",
+      "type": "list",
+      "label": "BGP Neighbors",
+      "required": false,
+      "item": [
+        {
+          "name": "neighbor_ip",
+          "type": "text",
+          "label": "Neighbor IP"
+        },
+        {
+          "name": "remote_as",
+          "type": "text",
+          "label": "Remote AS"
+        }
+      ]
+    },
+    {
+      "name": "networks",
+      "type": "list",
+      "label": "Advertised Networks",
+      "required": false,
+      "item": [
+        {
+          "name": "network",
+          "type": "text",
+          "label": "Network CIDR"
+        }
+      ]
+    }
+  ],
+  "template": {
+    "cisco": "router bgp {{as_number}}\n{{#each neighbors}} neighbor {{this.neighbor_ip}} remote-as {{this.remote_as}}\n{{/each}}{{#each networks}} network {{this.network}}\n{{/each}}",
+    "huawei": "bgp {{as_number}}\n{{#each neighbors}} peer {{this.neighbor_ip}} as-number {{this.remote_as}}\n{{/each}}{{#each networks}} network {{this.network}}\n{{/each}}"
+  },
+  "examples": []
+}

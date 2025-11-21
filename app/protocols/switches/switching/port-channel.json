@@ -1,0 +1,40 @@
+{
+  "id": "port-channel",
+  "name": "Port Channel / Link Aggregation",
+  "area": "switching",
+  "deviceTypes": ["switch"],
+  "description": "Configure port channel for link aggregation",
+  "formFields": [
+    {
+      "name": "channel_group",
+      "type": "text",
+      "label": "Channel Group Number",
+      "required": true
+    },
+    {
+      "name": "mode",
+      "type": "select",
+      "label": "Protocol Mode",
+      "options": ["active", "passive", "on"],
+      "required": true
+    },
+    {
+      "name": "members",
+      "type": "list",
+      "label": "Member Interfaces",
+      "required": true,
+      "item": [
+        {
+          "name": "interface",
+          "type": "text",
+          "label": "Interface Name"
+        }
+      ]
+    }
+  ],
+  "template": {
+    "cisco": "{{#each members}}interface {{this.interface}}\n channel-group {{../channel_group}} mode {{../mode}}\n{{/each}}",
+    "huawei": "{{#each members}}interface {{this.interface}}\n port-group {{../channel_group}}\n{{/each}}"
+  },
+  "examples": []
+}

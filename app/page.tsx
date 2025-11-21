@@ -1,7 +1,7 @@
 "use client";
 
 import type React from "react";
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import {
   VENDORS,
   DEVICE_TYPES,
@@ -97,7 +97,48 @@ export default function NetConfigShell() {
     scrollRef.current?.scrollTo(0, scrollRef.current.scrollHeight);
   }, [lines]);
 
-  const addLine = (text: string) => setLines((prev) => [...prev, text]);
+  const addLine = useCallback(
+    (text: string) => setLines((prev) => [...prev, text]),
+    []
+  );
+
+  const showFormField = useCallback(
+    (field: any, index: number) => {
+      if (!selectedProtocol?.formFields) return;
+
+      const fieldDescription =
+        field.description || field.placeholder || "Enter value";
+      const fieldLabel =
+        field.type === "list"
+          ? `[${index + 1}/${selectedProtocol.formFields.length}] ${
+              field.label
+            }`
+          : `[${index + 1}/${selectedProtocol.formFields.length}] ${
+              field.label
+            }${
+              field.required
+                ? " (required)"
+                : " (optional - press Enter to skip)"
+            }`;
+
+      addLine(fieldLabel);
+      addLine(`  Details: ${fieldDescription}`);
+
+      if (field.options) {
+        field.options.forEach((opt: string, i: number) =>
+          addLine(`  ${i + 1}) ${opt}`)
+        );
+      }
+
+      if (field.placeholder) addLine(`  Example: ${field.placeholder}`);
+      if (field.type === "list")
+        addLine(
+          `  Enter values one at a time. Press Enter with empty input to finish:`
+        );
+      addLine("");
+    },
+    [selectedProtocol, addLine]
+  );
 
   const formatPath = () =>
     path.length === 0 ? "" : path.map((p) => p.toLowerCase()).join("/");
@@ -177,36 +218,7 @@ export default function NetConfigShell() {
     if (menuState === "form" && selectedProtocol) {
       showFormField(selectedProtocol.formFields[0], 0);
     }
-  }, [menuState]);
-
-  const showFormField = (field: any, index: number) => {
-    if (!selectedProtocol?.formFields) return;
-
-    const fieldDescription =
-      field.description || field.placeholder || "Enter value";
-    const fieldLabel =
-      field.type === "list"
-        ? `[${index + 1}/${selectedProtocol.formFields.length}] ${field.label}`
-        : `[${index + 1}/${selectedProtocol.formFields.length}] ${field.label}${
-            field.required ? " (required)" : " (optional - press Enter to skip)"
-          }`;
-
-    addLine(fieldLabel);
-    addLine(`  Details: ${fieldDescription}`);
-
-    if (field.options) {
-      field.options.forEach((opt: string, i: number) =>
-        addLine(`  ${i + 1}) ${opt}`)
-      );
-    }
-
-    if (field.placeholder) addLine(`  Example: ${field.placeholder}`);
-    if (field.type === "list")
-      addLine(
-        `  Enter values one at a time. Press Enter with empty input to finish:`
-      );
-    addLine("");
-  };
+  }, [menuState, selectedProtocol, showFormField]);
 
   const handleFormInput = (choice: string) => {
     if (!selectedProtocol?.formFields) return;
